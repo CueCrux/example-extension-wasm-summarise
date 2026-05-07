@@ -1,0 +1,6 @@
+{
+  "_comment": "PUBLIC DEV KEY. Deterministically derived from the literal label 'cuecrux-example-extension-wasm-summarise-dev-key-v1'. SAFE to commit; UNSAFE for production. Anyone forking this repo should regenerate by changing the label and re-running the signer.",
+  "schema": "cuecrux.example-extension.dev-keypair.v1",
+  "signing_key_seed_hex": "57a25fdca7c21b561c9030063cef985cace2f4ac0d4c6a58c53e9d53279f9ef0",
+  "passport_fpr_label": "p_summarise_dev_v1"
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "crux.integration.v1",
+  "id": "ext.summarise",
+  "name": "Wasm summariser",
+  "version": "0.1.0",
+  "publisher_passport_fpr": "p_3e273b7b9b351d1d0ca161f313e3639d",
+  "summary": "Extractive sentence summariser over a fact prefix.",
+  "entry": {
+    "kind": "wasm",
+    "path": "wasm"
+  },
+  "capabilities": [],
+  "network": {
+    "allowed_hosts": [],
+    "requires_user_token": false
+  },
+  "data_access": {
+    "tenant_scopes": [
+      "selected"
+    ],
+    "content_preview": false,
+    "private_facts": false
+  },
+  "safety": {
+    "sandbox": "wasm",
+    "max_runtime_ms": 1000,
+    "max_output_bytes": 65536
+  },
+  "hashes": {
+    "manifest": "blake3:390eebef6ae66ddb3e6f558118cb97de8384d3c36d6d1a7b36a9ed4ae50f25c1"
+  },
+  "signature": {
+    "alg": "ed25519",
+    "passport_fpr": "p_3e273b7b9b351d1d0ca161f313e3639d",
+    "public_key_hex": "528d33039da2abcd4628e755612c9e325d3d26d999559ee952a92dd896e1f46a",
+    "sig": "eg+j31LiU8uArH/L3umocpP59GdCdYxsr0ejVqNG5c06fut0Nj9tzA284QiSVLNplXXF3bh7VR+xrudFhN82Bg=="
+  },
+  "tools": [
+    {
+      "name": "ext.summarise.prefix",
+      "description": "Reads facts under args.prefix, returns a top-N extractive summary, also writes it under summarise::{prefix} key=summary.",
+      "input_schema": {
+        "properties": {
+          "prefix": {
+            "description": "Entity-prefix to summarise (e.g. \"personal::notes::\").",
+            "type": "string"
+          },
+          "top_sentences": {
+            "default": 3,
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "prefix"
+        ],
+        "type": "object"
+      }
+    }
+  ],
+  "wasm_module_path": "extension.wasm",
+  "wasm_module_sha256": "0ef5d2305475960cd2aee1eec3d7bca100b05678ef32088d9d27c47a9eb88cd9"
+}
